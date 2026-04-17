@@ -22,8 +22,8 @@ const usersSearchSchema = z.object({
     .array(z.enum(roles.map((r) => r.value as (typeof roles)[number]['value'])))
     .optional()
     .catch([]),
-  // Per-column text filter (example for username)
-  username: z.string().optional().catch(''),
+  // Global text filter (search by username or email)
+  filter: z.string().optional().catch(''),
 })
 
 export const Route = createFileRoute('/_authenticated/users/')({
